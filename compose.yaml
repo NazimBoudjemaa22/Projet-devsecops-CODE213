@@ -4,6 +4,8 @@ services:
     build:
       context: ./attacker
     container_name: lab-attacker
+    environment:
+      PLAYER_PASSWORD: ${PLAYER_PASSWORD:?Set PLAYER_PASSWORD in .env}
     ports:
       - "127.0.0.1:${SSH_PORT:-2222}:22"
     networks:
