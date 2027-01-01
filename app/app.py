@@ -10,7 +10,7 @@ DB_CONFIG = {
     "host": os.getenv("POSTGRES_HOST", "db"),
     "dbname": os.getenv("POSTGRES_DB", "labdb"),
     "user": os.getenv("POSTGRES_USER", "appuser"),
-    "password": os.getenv("POSTGRES_PASSWORD", "1234456789"),
+    "password": os.environ["POSTGRES_PASSWORD"],
 }
 
 
