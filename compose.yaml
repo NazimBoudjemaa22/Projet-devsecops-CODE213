@@ -1,8 +1,11 @@
+
 services:
   attacker:
     build:
       context: ./attacker
     container_name: lab-attacker
+    environment:
+      PLAYER_PASSWORD: ${PLAYER_PASSWORD:?Set PLAYER_PASSWORD in .env}
     ports:
       - "127.0.0.1:${SSH_PORT:-2222}:22"
     networks:
@@ -28,6 +31,12 @@ services:
     build:
       context: ./app
     container_name: lab-app
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-labdb}
+      POSTGRES_USER: ${POSTGRES_USER:-appuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      FLAG: ${FLAG:-}
     networks:
       - internal-net
     healthcheck:
@@ -45,14 +54,15 @@ services:
     container_name: lab-db
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-labdb}
-      POSTGRES_USER: ${POSTGRES_USER:-labuser}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_USER: ${POSTGRES_USER:-appuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
       - db_data:/var/lib/postgresql/data
+      - ./app/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     networks:
       - internal-net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-labuser} -d ${POSTGRES_DB:-labdb}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-appuser} -d ${POSTGRES_DB:-labdb}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -66,4 +76,5 @@ networks:
     internal: true
 
 volumes:
-   db_data : null
+  db_data:
+    null

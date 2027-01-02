@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CODE213 - Lab Login</title>
+</head>
+<body>
+    <h1>CODE213 Security Lab</h1>
+    <h2>Connexion</h2>
+
+    <form action="/login" method="POST">
+        <label>Nom d'utilisateur</label>
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        <label>Mot de passe</label>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button type="submit">Se connecter</button>
+    </form>
+
+    <p>{{ message }}</p>
+
+    {% if flag %}
+        <p>Flag du laboratoire : {{ flag }}</p>
+    {% endif %}
+</body>
+</html>
